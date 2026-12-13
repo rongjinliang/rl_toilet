@@ -6,7 +6,6 @@
 from dataclasses import MISSING
 
 from isaaclab.envs import ManagerBasedRLEnvCfg
-from isaaclab.managers import ActionTermCfg
 from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.managers import RewardTermCfg as RewTerm
 from isaaclab.managers import TerminationTermCfg as DoneTerm
@@ -17,14 +16,8 @@ from isaaclab_newton.physics import MJWarpSolverCfg, NewtonCfg, NewtonCollisionP
 from ... import mdp
 
 from .scene import ToiletSceneCfg
-
-@configclass
-class ActionsCfg:
-    """Define action terms for your robot."""
-
-    action: ActionTermCfg = MISSING
-
-
+from rl_toilet.tasks.velocity.mdp.observations import ObservationsCfg
+from rl_toilet.tasks.velocity.mdp.actions import ActionsCfg
 
 @configclass
 class EventCfg:
@@ -74,8 +67,8 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
     )
 
     scene: ToiletSceneCfg = ToiletSceneCfg(num_envs=4096, env_spacing=2.0)
-    # observations : ObservationsCfg = ObservationsCfg()  # state
-    # actions : ActionsCfg = ActionsCfg()                 # action
+    observations : ObservationsCfg = ObservationsCfg()  # state
+    actions : ActionsCfg = ActionsCfg()                 # action
     # commands : CommandsCfg = CommandsCfg()              # command
     # rewards : NoTermsCfg = NoTermsCfg()
     # terminations : TerminationsCfg = TerminationsCfg()  # 结束条件: 超时 | 机器人角度超限 | 机器人状态发散
