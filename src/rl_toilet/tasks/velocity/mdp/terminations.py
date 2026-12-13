@@ -57,5 +57,8 @@ class TerminationsCfg:
     nan_state = TerminationTermCfg(
         func=robot_state_is_nan,
         time_out=False,
-        params={"sensor_names": ("contact_forces",)}
+        params={
+            "asset_cfg": SceneEntityCfg("robot"),
+            "sensor_names": ("contact_forces",)
+        }
     )
