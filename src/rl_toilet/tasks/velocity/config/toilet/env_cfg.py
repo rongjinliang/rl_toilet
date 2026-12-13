@@ -7,7 +7,6 @@ from dataclasses import MISSING
 
 from isaaclab.envs import ManagerBasedRLEnvCfg
 from isaaclab.managers import EventTermCfg as EventTerm
-from isaaclab.managers import RewardTermCfg as RewTerm
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.sim import SimulationCfg
 from isaaclab.utils import configclass
@@ -19,19 +18,18 @@ from .scene import ToiletSceneCfg
 from rl_toilet.tasks.velocity.mdp.observations import ObservationsCfg
 from rl_toilet.tasks.velocity.mdp.actions import ActionsCfg
 from rl_toilet.tasks.velocity.mdp.commands import CommandsCfg
+from rl_toilet.tasks.velocity.mdp.rewards import VelocityRewardsCfg
+
+
+@configclass
+class NoTermsCfg:
+    """No reward or curriculum terms until the corresponding lesson adds them."""
 
 @configclass
 class EventCfg:
     """Define reset and other event terms."""
 
     reset = EventTerm(func=mdp.reset, mode="reset")
-
-
-@configclass
-class RewardsCfg:
-    """Define task reward terms and weights."""
-
-    reward = RewTerm(func=mdp.reward, weight=1.0)
 
 
 @configclass
@@ -71,7 +69,7 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
     observations : ObservationsCfg = ObservationsCfg()  # state
     actions : ActionsCfg = ActionsCfg()                 # action
     commands : CommandsCfg = CommandsCfg()              # command
-    # rewards : NoTermsCfg = NoTermsCfg()
+    rewards : NoTermsCfg = NoTermsCfg()
     # terminations : TerminationsCfg = TerminationsCfg()  # 结束条件: 超时 | 机器人角度超限 | 机器人状态发散
     # events : EventsCfg = EventsCfg()                    # 专门负责重置环境（Reset）| 域随机化（Domain Randomization）
     # curriculum : NoTermsCfg = NoTermsCfg()
@@ -83,6 +81,5 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
 @configclass
 class VelocityEnvCfg(BaseEnvCfg):
     """Configure the manager-based task."""
-
-    pass
+    rewards: VelocityRewardsCfg = VelocityRewardsCfg()
 
