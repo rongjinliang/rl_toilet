@@ -24,6 +24,7 @@ TOILET_FOOT_BODY_NAMES =[
 TOILET_CFG = ArticulationCfg(
     spawn=sim_utils.UsdFileCfg(
         usd_path="/home/lrj/rl_ws/projects/rl_toilet/model/toilet/usd/toilet.usdc",
+        scale=(0.01, 0.01, 0.01),
         activate_contact_sensors=True,
         # 使用列表组合多个配置片段
         rigid_props=[
