@@ -17,6 +17,7 @@ from rl_toilet.tasks.velocity.mdp.commands import CommandsCfg
 from rl_toilet.tasks.velocity.mdp.rewards import VelocityRewardsCfg
 from rl_toilet.tasks.velocity.mdp.terminations import TerminationsCfg
 from rl_toilet.tasks.velocity.mdp.events import EventsCfg
+from rl_toilet.tasks.velocity.mdp.curriculums import VelocityCurriculumCfg
 
 @configclass
 class NoTermsCfg:
@@ -55,7 +56,7 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
     rewards : NoTermsCfg = NoTermsCfg()
     terminations : TerminationsCfg = TerminationsCfg()  # 结束条件: 超时 | 机器人角度超限 | 机器人状态发散
     events : EventsCfg = EventsCfg()                    # 专门负责重置环境（Reset）| 域随机化（Domain Randomization）
-    # curriculum : NoTermsCfg = NoTermsCfg()
+    curriculum : NoTermsCfg = NoTermsCfg()
 
     def __post_init__(self) -> None:
         """Set simulation timing, physics, and task parameters."""
@@ -65,4 +66,5 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
 class VelocityEnvCfg(BaseEnvCfg):
     """Configure the manager-based task."""
     rewards: VelocityRewardsCfg = VelocityRewardsCfg()
+    curriculum: VelocityCurriculumCfg = VelocityCurriculumCfg()
 
