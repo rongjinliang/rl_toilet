@@ -6,12 +6,9 @@
 from dataclasses import MISSING
 
 from isaaclab.envs import ManagerBasedRLEnvCfg
-from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.sim import SimulationCfg
 from isaaclab.utils import configclass
 from isaaclab_newton.physics import MJWarpSolverCfg, NewtonCfg, NewtonCollisionPipelineCfg, NewtonShapeCfg
-
-from ... import mdp
 
 from .scene import ToiletSceneCfg
 from rl_toilet.tasks.velocity.mdp.observations import ObservationsCfg
@@ -19,17 +16,11 @@ from rl_toilet.tasks.velocity.mdp.actions import ActionsCfg
 from rl_toilet.tasks.velocity.mdp.commands import CommandsCfg
 from rl_toilet.tasks.velocity.mdp.rewards import VelocityRewardsCfg
 from rl_toilet.tasks.velocity.mdp.terminations import TerminationsCfg
+from rl_toilet.tasks.velocity.mdp.events import EventsCfg
 
 @configclass
 class NoTermsCfg:
     """No reward or curriculum terms until the corresponding lesson adds them."""
-
-@configclass
-class EventCfg:
-    """Define reset and other event terms."""
-
-    reset = EventTerm(func=mdp.reset, mode="reset")
-
 
 @configclass
 class BaseEnvCfg(ManagerBasedRLEnvCfg):
@@ -63,7 +54,7 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
     commands : CommandsCfg = CommandsCfg()              # command
     rewards : NoTermsCfg = NoTermsCfg()
     terminations : TerminationsCfg = TerminationsCfg()  # 结束条件: 超时 | 机器人角度超限 | 机器人状态发散
-    # events : EventsCfg = EventsCfg()                    # 专门负责重置环境（Reset）| 域随机化（Domain Randomization）
+    events : EventsCfg = EventsCfg()                    # 专门负责重置环境（Reset）| 域随机化（Domain Randomization）
     # curriculum : NoTermsCfg = NoTermsCfg()
 
     def __post_init__(self) -> None:
