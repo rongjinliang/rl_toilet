@@ -124,7 +124,8 @@ class ObservationsCfg:
             params={"command_name": "base_velocity"}
         )
 
-        def __init__(self):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
             self.enable_corruption = True
             self.concatenate_terms = True # 把所有项拼成一个 1D 数组
 
@@ -192,7 +193,8 @@ class ObservationsCfg:
             )}
         )
 
-        def __init__(self):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
             self.enable_corruption = False
             self.concatenate_terms = True # 把所有项拼成一个 1D 数组
 
