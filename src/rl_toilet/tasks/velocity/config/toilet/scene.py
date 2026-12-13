@@ -30,7 +30,7 @@ class ToiletSceneCfg(InteractiveSceneCfg):
     contact_forces = ContactSensorCfg(
         prim_path="{ENV_REGEX_NS}/Robot/Geometry/(ToiletBase|ToiletLid)", # TODO 不确定要不要都加上
         # prim_path="{ENV_REGEX_NS}/Robot/Geometry/ToiletBase",
-        filter_prim_paths_expr=["{ENV_REGEX_NS}/ground"], # 只测与地面的接触
+        # filter_prim_paths_expr=["{ENV_REGEX_NS}/ground"], # 只测与地面的接触
         history_length=3,
         track_air_time=True,  # 记录腾空时间
         force_threshold=1.0,  # TODO 接触力阈值 只记录真正的“砸击”
