@@ -17,6 +17,10 @@ INITIAL_JOINT_POS = {
     "joint": 0.0,
 }
 
+TOILET_FOOT_BODY_NAMES =[
+    "ToiletBase",
+]
+
 TOILET_CFG = ArticulationCfg(
     spawn=sim_utils.UsdFileCfg(
         usd_path="/home/lrj/rl_ws/projects/rl_toilet/model/toilet/usd/toilet.usdc",

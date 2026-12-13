@@ -5,27 +5,18 @@
 
 from dataclasses import MISSING
 
-from isaaclab.assets import ArticulationCfg
 from isaaclab.envs import ManagerBasedRLEnvCfg
 from isaaclab.managers import ActionTermCfg
 from isaaclab.managers import EventTermCfg as EventTerm
-from isaaclab.managers import ObservationGroupCfg as ObsGroup
-from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import RewardTermCfg as RewTerm
 from isaaclab.managers import TerminationTermCfg as DoneTerm
-from isaaclab.scene import InteractiveSceneCfg
 from isaaclab.sim import SimulationCfg
 from isaaclab.utils import configclass
+from isaaclab_newton.physics import MJWarpSolverCfg, NewtonCfg, NewtonCollisionPipelineCfg, NewtonShapeCfg
 
 from ... import mdp
 
-
-@configclass
-class VelocitySceneCfg(InteractiveSceneCfg):
-    """Define robot assets, ground, lighting, and other scene objects."""
-
-    robot: ArticulationCfg = MISSING
-
+from .scene import ToiletSceneCfg
 
 @configclass
 class ActionsCfg:
@@ -33,18 +24,6 @@ class ActionsCfg:
 
     action: ActionTermCfg = MISSING
 
-
-@configclass
-class ObservationsCfg:
-    """Define observation groups and terms."""
-
-    @configclass
-    class PolicyCfg(ObsGroup):
-        """Policy observation terms."""
-
-        observation = ObsTerm(func=mdp.observation)
-
-    policy: PolicyCfg = PolicyCfg()
 
 
 @configclass
@@ -68,19 +47,48 @@ class TerminationsCfg:
     termination = DoneTerm(func=mdp.termination)
     time_out = DoneTerm(func=mdp.time_out, time_out=True)
 
-
 @configclass
-class VelocityEnvCfg(ManagerBasedRLEnvCfg):
-    """Configure the manager-based task."""
+class BaseEnvCfg(ManagerBasedRLEnvCfg):
+    ngpus: int | None = None
+    nnodes: int | None = None
+    sim: SimulationCfg = SimulationCfg(
+        physics=NewtonCfg(
+            solver_cfg=MJWarpSolverCfg(
+                # njmax=200,             # 调大，防止接触缺失
+                # nconmax=50,            # 调大，防止接触缺失
+                # iterations=20,         # 先降低，跑通后再逐步增加
+                # ls_iterations=10,      # 先降低，跑通后再逐步增加
+                njmax=96,
+                nconmax=16,
+                iterations=100,
+                ls_iterations=50,
+                cone="pyramidal",
+                impratio=1.0,
+                integrator="implicitfast",
+                use_mujoco_contacts=False,  # TODO 不知道这玩意的作用
+            ),
+            collision_cfg=NewtonCollisionPipelineCfg(max_triangle_pairs=2500000),
+            default_shape_cfg=NewtonShapeCfg(margin=0.0),
+            num_substeps=1,
+        )
+    )
 
-    sim: SimulationCfg = SimulationCfg()
-    scene: VelocitySceneCfg = VelocitySceneCfg(num_envs=1, env_spacing=4.0)
-    actions: ActionsCfg = ActionsCfg()
-    observations: ObservationsCfg = ObservationsCfg()
-    events: EventCfg = EventCfg()
-    rewards: RewardsCfg = RewardsCfg()
-    terminations: TerminationsCfg = TerminationsCfg()
+    scene: ToiletSceneCfg = ToiletSceneCfg(num_envs=4096, env_spacing=2.0)
+    # observations : ObservationsCfg = ObservationsCfg()  # state
+    # actions : ActionsCfg = ActionsCfg()                 # action
+    # commands : CommandsCfg = CommandsCfg()              # command
+    # rewards : NoTermsCfg = NoTermsCfg()
+    # terminations : TerminationsCfg = TerminationsCfg()  # 结束条件: 超时 | 机器人角度超限 | 机器人状态发散
+    # events : EventsCfg = EventsCfg()                    # 专门负责重置环境（Reset）| 域随机化（Domain Randomization）
+    # curriculum : NoTermsCfg = NoTermsCfg()
 
     def __post_init__(self) -> None:
         """Set simulation timing, physics, and task parameters."""
         raise NotImplementedError("Configure simulation, scene, and manager terms.")
+
+@configclass
+class VelocityEnvCfg(BaseEnvCfg):
+    """Configure the manager-based task."""
+
+    pass
+
