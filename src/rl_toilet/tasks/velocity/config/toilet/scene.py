@@ -41,10 +41,13 @@ class ToiletSceneCfg(InteractiveSceneCfg):
 
     base_imu = ImuCfg(
         # 挂载点
-        prim_path="{ENV_REGEX_NS}/Robot/ToiletBase/Imu",
+        prim_path="{ENV_REGEX_NS}/Robot/Geometry/ToiletBase",
         update_period=0,
         debug_vis=True,  # 可视化IMU位置
-        offset=ImuCfg.OffsetCfg(),
+        offset=ImuCfg.OffsetCfg(
+            pos=(0.0, 0.0, 0.0),
+            rot=(0.0, 0.0, 0.0, 1.0)
+        ),
     )
 
     sky_light = AssetBaseCfg(
