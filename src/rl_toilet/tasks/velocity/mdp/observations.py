@@ -84,6 +84,9 @@ class ObservationsCfg:
     class PolicyCfg(ObsGroup):
         """Policy observation terms."""
 
+        enable_corruption = True
+        concatenate_terms = True # 把所有项拼成一个 1D 数组
+        
         imu_accel = ObsTerm(
             func=mdp.imu_lin_acc,
             params={"asset_cfg": SceneEntityCfg("base_imu")},
@@ -124,13 +127,12 @@ class ObservationsCfg:
             params={"command_name": "base_velocity"}
         )
 
-        def __init__(self, **kwargs):
-            super().__init__(**kwargs)
-            self.enable_corruption = True
-            self.concatenate_terms = True # 把所有项拼成一个 1D 数组
 
     @configclass
     class CriticCfg(ObsGroup):
+        enable_corruption = False
+        concatenate_terms = True # 把所有项拼成一个 1D 数组
+
         base_lin_vel = ObsTerm(func=mdp.base_lin_vel)
         base_ang_vel = ObsTerm(func=mdp.base_ang_vel)
         projected_gravity = ObsTerm(func=mdp.projected_gravity)
@@ -193,10 +195,6 @@ class ObservationsCfg:
             )}
         )
 
-        def __init__(self, **kwargs):
-            super().__init__(**kwargs)
-            self.enable_corruption = False
-            self.concatenate_terms = True # 把所有项拼成一个 1D 数组
 
     policy: PolicyCfg = PolicyCfg()
     critic: CriticCfg = CriticCfg()
