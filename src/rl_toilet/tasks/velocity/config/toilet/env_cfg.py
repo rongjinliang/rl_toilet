@@ -18,6 +18,7 @@ from ... import mdp
 from .scene import ToiletSceneCfg
 from rl_toilet.tasks.velocity.mdp.observations import ObservationsCfg
 from rl_toilet.tasks.velocity.mdp.actions import ActionsCfg
+from rl_toilet.tasks.velocity.mdp.commands import CommandsCfg
 
 @configclass
 class EventCfg:
@@ -69,7 +70,7 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
     scene: ToiletSceneCfg = ToiletSceneCfg(num_envs=4096, env_spacing=2.0)
     observations : ObservationsCfg = ObservationsCfg()  # state
     actions : ActionsCfg = ActionsCfg()                 # action
-    # commands : CommandsCfg = CommandsCfg()              # command
+    commands : CommandsCfg = CommandsCfg()              # command
     # rewards : NoTermsCfg = NoTermsCfg()
     # terminations : TerminationsCfg = TerminationsCfg()  # 结束条件: 超时 | 机器人角度超限 | 机器人状态发散
     # events : EventsCfg = EventsCfg()                    # 专门负责重置环境（Reset）| 域随机化（Domain Randomization）
