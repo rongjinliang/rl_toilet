@@ -1,13 +1,12 @@
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 from collections.abc import Sequence
 
 import isaaclab.envs.mdp as mdp
 from isaaclab.utils import configclass
 from isaaclab.managers import CurriculumTermCfg
 
-if TYPE_CHECKING:
-    from isaaclab.envs import ManagerBasedRLEnv
+from isaaclab.envs import ManagerBasedRLEnv
 
 
 TOILET_STEPS_PER_ITERATION = 24
