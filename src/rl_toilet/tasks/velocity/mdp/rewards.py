@@ -36,6 +36,8 @@ def upright(
     xy_squared = torch.nan_to_num(xy_squared, nan=1.0, posinf=1.0, neginf=1.0)
     return torch.exp(-xy_squared / std**2)
 
+# 注意：单纯奖励 |joint_vel| 会让策略学会在限位之间高频抖动。vmax 的 clamp、joint_acc_l2 和 action_rate_l2 是必要的约束。
+# 更稳的探索方式是随机化 reset 时的关节角/角速度，让 episode 一开始盖子就在甩，策略能观察到“甩 → 底座动”的因果。
 def lid_swing(env, asset_cfg: SceneEntityCfg, vmax: float = 10.0) -> torch.Tensor:
     asset: Articulation = env.scene[asset_cfg.name]
     joint_vel = asset.data.joint_vel.torch[:, asset_cfg.joint_ids]
@@ -111,7 +113,7 @@ class VelocityRewardsCfg:
                 joint_names=TOILET_JOINT_NAMES,
                 preserve_order=True,
             ),
-            "vmax": 10.0,
+            "vmax": 20.0,
         },
     )
 
@@ -121,7 +123,7 @@ class VelocityRewardsCfg:
         weight=-0.02
     )
 
-    # 关节限制
+    # 惩罚顶限位，防止一直贴在 0° 或 -95°
     joint_limits = RewardTermCfg(
         func=joint_pos_limits_finite,
         weight=-1.0
@@ -132,22 +134,22 @@ class VelocityRewardsCfg:
         func=track_linear_velocity,
         weight=3.0,
         params={
-            "std": 0.5,  # 速度的分布可以散一点，一蹦一蹦的，速度不能集中分布
+            "std": 0.7,  # 速度的分布可以散一点，一蹦一蹦的，速度不能集中分布
             "command_name": "base_velocity",
             "asset_cfg": SceneEntityCfg("robot"),
         },
     )
 
     # 跟踪角速度
-    # track_ang_vel = RewardTermCfg(
-    #     func=track_angular_velocity,
-    #     weight=2.0,
-    #     params={
-    #         "std" : 0.35,  # TODO
-    #         "command_name": "base_velocity",
-    #         "asset_cfg": SceneEntityCfg("robot"),
-    #     }
-    # )
+    track_ang_vel = RewardTermCfg(
+        func=track_angular_velocity,
+        weight=1.0,
+        params={
+            "std" : 0.5,  # TODO
+            "command_name": "base_velocity",
+            "asset_cfg": SceneEntityCfg("robot"),
+        }
+    )
 
     # 控制“甩”的代价，防止靠乱甩刷速度
     joint_acc = RewardTermCfg(
@@ -187,3 +189,7 @@ class VelocityRewardsCfg:
         weight=-0.5,
         params={"target_height": 0.33, "asset_cfg": SceneEntityCfg("robot")},
     )
+
+    # 存活奖励，避免早期靠“秒死”拿 0 分
+    alive = RewardTermCfg(func=mdp.is_alive, weight=0.5)
+

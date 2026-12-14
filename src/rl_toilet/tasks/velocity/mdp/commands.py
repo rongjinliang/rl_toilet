@@ -10,9 +10,9 @@ class CommandsCfg:
 
         # 速度范围
         ranges=UniformVelocityCommandCfg.Ranges(
-            lin_vel_x=(0.0, 2.0),   # 前进/后退的速度范围 (马桶往前冲)
-            lin_vel_y=(-0.01, 0.01),   # 左右平移速度范围 (设小一点，马桶横向挪动很难)
-            ang_vel_z=(0.0, 0.0),   # 原地旋转 (偏航角速度，转向)
+            lin_vel_x=(-1.0, 2.5),   # 前进/后退的速度范围 (马桶往前冲)
+            lin_vel_y=(-0.1, 0.1),   # 左右平移速度范围 (设小一点，马桶横向挪动很难)
+            ang_vel_z=(-0.1, 0.1),   # 原地旋转 (偏航角速度，转向)
             heading=(-3.14, 3.14),   # 朝向目标
         ),
 
@@ -20,7 +20,7 @@ class CommandsCfg:
         # 不需要转向就设 heading_command=False
         heading_command=False,  # TODO
         heading_control_stiffness=0.5,
-        rel_standing_envs=0.1,       # 不要设 1.0
+        rel_standing_envs=0.05,       # 不要设 1.0
 
         debug_vis=True, # 开启可视化，场景里会出现箭头指向目标速度
     )

@@ -22,7 +22,7 @@ TOILET_FOOT_BODY_NAMES =[
 
 TOILET_CFG = ArticulationCfg(
     spawn=sim_utils.UsdFileCfg(
-        usd_path="/home/lrj/rl_ws/projects/rl_toilet/model/toilet/usd/toilet1.usdc",
+        usd_path="/home/lrj/rl_ws/projects/rl_toilet/model/toilet/usd/toilet_v0.1.usdc",
         scale=(0.01, 0.01, 0.01),   # 模型里面的单位是 cm, 这里转换成 m
         activate_contact_sensors=True, # 需要用到接触力传感器, 测量底座受到的力
         # 使用列表组合多个配置片段
