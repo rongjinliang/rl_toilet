@@ -11,7 +11,7 @@ from isaaclab_rl.rsl_rl import RslRlMLPModelCfg, RslRlOnPolicyRunnerCfg, RslRlPp
 @configclass
 class VelocityPPORunnerCfg(RslRlOnPolicyRunnerCfg):
     num_steps_per_env = 24
-    max_iterations = 2000
+    max_iterations = 10000
     save_interval = 250
     experiment_name = "toilet_velocity"
     obs_groups = {"actor": ["policy"], "critic": ["critic"]}
