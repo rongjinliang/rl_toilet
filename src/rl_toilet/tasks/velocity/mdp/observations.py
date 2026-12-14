@@ -98,6 +98,10 @@ class ObservationsCfg:
             noise=GaussianNoiseCfg(std=0.05),
         )
 
+        # 加姿态和底座速度，否则 actor 不知道自己在往前还是往后
+        projected_gravity = ObsTerm(func=mdp.projected_gravity)
+        base_lin_vel = ObsTerm(func=mdp.base_lin_vel)
+
         joint_pos = ObsTerm(
             func=mdp.joint_pos_rel,  # 用相对位置
             params={"asset_cfg": SceneEntityCfg(
