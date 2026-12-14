@@ -28,12 +28,12 @@ class NoTermsCfg:
 class PhysicsCfg(PresetCfg):
     newton_mjwarp = NewtonCfg(
         solver_cfg=MJWarpSolverCfg(
-            # njmax=200,             # 调大，防止接触缺失
-            # nconmax=50,            # 调大，防止接触缺失
+            njmax=1000,             # 调大，防止接触缺失
+            nconmax=200,            # 调大，防止接触缺失
             # iterations=20,         # 先降低，跑通后再逐步增加
             # ls_iterations=10,      # 先降低，跑通后再逐步增加
-            njmax=96,
-            nconmax=16,
+            # njmax=96,
+            # nconmax=16,
             iterations=100,
             ls_iterations=50,
             cone="pyramidal",
@@ -41,7 +41,7 @@ class PhysicsCfg(PresetCfg):
             integrator="implicitfast",
             use_mujoco_contacts=False,  # TODO 不知道这玩意的作用
         ),
-        collision_cfg=NewtonCollisionPipelineCfg(max_triangle_pairs=2500000),
+        collision_cfg=NewtonCollisionPipelineCfg(max_triangle_pairs=5000000),
         default_shape_cfg=NewtonShapeCfg(margin=0.0),
         num_substeps=1,
     )
@@ -52,7 +52,7 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
     ngpus: int | None = None
     nnodes: int | None = None
 
-    scene: ToiletSceneCfg = ToiletSceneCfg(num_envs=4096, env_spacing=2.0)
+    scene: ToiletSceneCfg = ToiletSceneCfg(num_envs=4096, env_spacing=4.0)
     observations : ObservationsCfg = ObservationsCfg()  # state
     actions : ActionsCfg = ActionsCfg()                 # action
     commands : CommandsCfg = CommandsCfg()              # command
@@ -73,11 +73,6 @@ class BaseEnvCfg(ManagerBasedRLEnvCfg):
         self.sim.physics = PhysicsCfg() # type: ignore
         self.sim.default_visualizer_cfg = VisualizerCfg(eye=(0.8, 0.8, 0.4), lookat=(0.0, 0.0, 0.1))
 
-        cmd = self.commands.base_velocity
-        cmd.ranges.lin_vel_x = (0.0, 0.0)
-        cmd.ranges.lin_vel_y = (0.0, 0.0)
-        cmd.ranges.ang_vel_z = (0.0, 0.0)
-        cmd.rel_standing_envs = 1.0
 
     def play_mode(self):
         super().play_mode()
