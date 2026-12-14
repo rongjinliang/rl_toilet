@@ -144,3 +144,7 @@ uv run isaaclab --editor --isaac_path <isaac-sim-path>
 If Pylance or basedpyright cannot resolve modules, confirm that the selected interpreter matches the one used to run the
 setup command, then reload the editor window. To add a missing extension or reduce indexing memory, edit the `extraPaths`
 array in the root `pyrightconfig.json`; remove simulator extension directories that the project does not use.
+
+# remarks
+toilet_v0.usdc   是最原始版本的
+toilet_v0.1.usdc 将 base 的质量减小，质心往上提了一点
