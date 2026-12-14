@@ -61,12 +61,14 @@ class EventsCfg:
             "velocity_range": {}
         },
     )
+
+    # 有随机的初始关节位置和速度可以让马桶探索更多空间
     reset_robot_joints = EventTermCfg(
         func=mdp.reset_joints_by_offset,
         mode="reset",
         params={
-            "position_range": (0.0, 0.0),
-            "velocity_range": (0.0, 0.0)
+            "position_range": (-0.2, 0.0),   # 相对默认角的偏移
+            "velocity_range": (-3.0, 3.0),   # 初速度，让盖子一开始就在甩
         },
     )
 
