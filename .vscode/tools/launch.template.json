@@ -11,7 +11,7 @@
             "console": "integratedTerminal"
         },
         {
-            "name": "Train RlToilet-Velocity-Toilet with rsl_rl (PPO)",
+            "name": "Train Toilet-Velocity-v0 with rsl_rl (PPO)",
             "type": "debugpy",
             "request": "launch",
             "python": "${config:python.defaultInterpreterPath}",
@@ -19,12 +19,12 @@
             "args": [
                 "train",
                 "--rl_library", "rsl_rl",
-                "--task", "RlToilet-Velocity-Toilet",
+                "--task", "Toilet-Velocity-v0",
                 "--num_envs", "4096"            ],
             "console": "integratedTerminal"
         },
         {
-            "name": "Play RlToilet-Velocity-Toilet with rsl_rl (PPO)",
+            "name": "Play Toilet-Velocity-v0 with rsl_rl (PPO)",
             "type": "debugpy",
             "request": "launch",
             "python": "${config:python.defaultInterpreterPath}",
@@ -32,7 +32,7 @@
             "args": [
                 "play",
                 "--rl_library", "rsl_rl",
-                "--task", "RlToilet-Velocity-Toilet",
+                "--task", "Toilet-Velocity-v0",
                 "--num_envs", "32"            ],
             "console": "integratedTerminal"
         },

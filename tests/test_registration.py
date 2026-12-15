@@ -13,7 +13,7 @@ import rl_toilet.tasks  # noqa: F401
 def test_task_registrations():
     """The project tasks must expose valid environment and agent entry points."""
     expected = {
-        "RlToilet-Velocity-Toilet": {
+        "Toilet-Velocity-v0": {
             "entry_point": "isaaclab.envs:ManagerBasedRLEnv",
             "env_cfg_entry_point": "rl_toilet.tasks.velocity.config.toilet.env_cfg:VelocityEnvCfg",
             "default_agent": "rsl_rl",
